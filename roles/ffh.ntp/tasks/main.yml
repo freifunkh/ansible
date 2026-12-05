@@ -6,6 +6,29 @@
     update_cache: "yes"
   notify: "restart ntp"
 
+- name: Enable systemd-networkd-wait-online.service
+  ansible.builtin.systemd_service:
+    name: "systemd-networkd-wait-online.service"
+    enabled: true
+    state: "restarted"
+
+- name: Create /etc/systemd/system/ntp.service.d
+  ansible.builtin.file:
+    path: "/etc/systemd/system/ntp.service.d"
+    state: "directory"
+    owner: "root"
+    group: "root"
+    mode: "0755"
+
+- name: Amend systemd service file (wait network-online.target)
+  ansible.builtin.copy:
+    src: "network-online.conf"
+    dest: "/etc/systemd/system/ntp.service.d/network-online.conf"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+  notify: "restart ntp"
+
 - name: Create log directory
   ansible.builtin.file:
     path: "/var/log/ntpsec"
