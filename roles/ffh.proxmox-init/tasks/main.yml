@@ -19,12 +19,12 @@
     state: present
   when: 'ansible_facts["distribution_release"] in ["bookworm"]'
 
-- name: "apt-sources: deploy pve-no-subscription.list"
-  copy:
-    src: 'pve-no-subscription.list'
-    dest: '/etc/apt/sources.list.d/'
-    owner: root
-    group: root
+- name: "apt-sources: deploy proxmox.sources"
+  ansible.builtin.template:
+    src: 'proxmox.sources.j2'
+    dest: '/etc/apt/sources.list.d/proxmox.sources'
+    owner: 'root'
+    group: 'root'
     mode: '0644'
 
 - name: "apt-sources: update"
