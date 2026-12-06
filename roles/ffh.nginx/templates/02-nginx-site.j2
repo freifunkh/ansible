@@ -12,6 +12,7 @@ server {
     # exception for gluon-segment-mover as our routers can't do TLS
     location /api/move/ {
         root /var/www/apps/;
+        error_log off; # reenable this when the segment mover is actually alive
     }
 {% endif %}
 
