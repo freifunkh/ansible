@@ -1,5 +1,6 @@
 services:
   netbox:
+    restart: unless-stopped
     ports: !reset []
     expose:
       - "8080"
@@ -16,16 +17,19 @@ services:
     environment:
       {{ netbox_worker_env | to_nice_yaml(default_style="'", sort_keys=false) | indent(6) }}
   postgres:
+    restart: unless-stopped
     networks:
       - default
     environment:
       {{ netbox_postgres_env | to_nice_yaml(default_style="'", sort_keys=false) | indent(6) }}
   redis:
+    restart: unless-stopped
     networks:
       - default
     environment:
       {{ netbox_redis_env | to_nice_yaml(default_style="'", sort_keys=false) | indent(6) }}
   redis-cache:
+    restart: unless-stopped
     networks:
       - default
     environment:
