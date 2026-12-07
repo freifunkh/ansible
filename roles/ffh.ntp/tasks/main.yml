@@ -10,7 +10,7 @@
   ansible.builtin.systemd_service:
     name: "systemd-networkd-wait-online.service"
     enabled: true
-    state: "restarted"
+    state: "started"
 
 - name: Create /etc/systemd/system/ntp.service.d
   ansible.builtin.file:
