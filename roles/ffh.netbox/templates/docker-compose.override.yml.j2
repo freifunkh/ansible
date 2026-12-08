@@ -12,6 +12,7 @@ services:
     {% if netbox_labels %}labels:
       {{ netbox_labels | to_nice_yaml | indent(6) }}{% endif %}
   netbox-worker:
+    restart: unless-stopped
     networks:
       - default
     environment:
