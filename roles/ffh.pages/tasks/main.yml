@@ -14,36 +14,36 @@
     group: www-data
     mode: 0755
 
-- name: Prepare Blog directory
+- name: Prepare Pages directory
   file:
-    path: "{{ blog_dir }}"
+    path: "{{ pages_dir }}"
     state: directory
     mode: 0755
     owner: "www-data"
     group: "www-data"
 
-- name: Clone Blog repository
+- name: Clone pages repository
   become: yes
   become_user: www-data
   git:
-    repo: "https://github.com/freifunkh/blog.git"
-    dest: "{{ blog_dir }}"
+    repo: "https://github.com/freifunkh/pages.git"
+    dest: "{{ pages_dir }}"
 
-- name: Install blog update script
+- name: Install pages update script
   template:
-    src: blog_update.sh.j2
-    dest: /opt/blog_update.sh
+    src: pages_update.sh.j2
+    dest: /opt/pages_update.sh
     mode: "0755"
     owner: "root"
     group: "root"
 
 - name: Run the update script
-  shell: /opt/blog_update.sh
+  shell: /opt/pages_update.sh
 
 - name: Add cron job for update script
   cron:
-    name: "blog update script"
+    name: "pages update script"
     user: "www-data"
     minute: "*/15"
     hour: "*"
-    job: "/opt/blog_update.sh >/dev/null 2>&1"
+    job: "/opt/pages_update.sh >/dev/null 2>&1"

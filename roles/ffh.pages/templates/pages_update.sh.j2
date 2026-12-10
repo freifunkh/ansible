@@ -5,7 +5,7 @@ if [ "$(whoami)" != "www-data" ]; then
 	exit 0
 fi
 
-cd "{{ blog_dir }}" || exit 1
+cd "{{ pages_dir }}" || exit 1
 git pull
 
 

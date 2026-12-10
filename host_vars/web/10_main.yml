@@ -20,7 +20,7 @@ ansible_python_interpreter: "/usr/bin/python3"
 web_startseite_dir: "/var/www/apps/web-startseite"
 web_startseite_version: "0.1.1"
 foswiki_dir: "/var/www/apps/wiki"
-blog_dir: "/var/www/apps/blog"
+pages_dir: "/var/www/apps/pages"
 freifunk_webroot: "/var/www/domains/hannover.freifunk.net"
 fnorden_webroot: "/var/www/domains/fnorden.net"
 
