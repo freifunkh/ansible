@@ -5,7 +5,7 @@
   when: legacy_dom0 == true
 
 - name: Restart domain fastds
-  service: name=fastd@mesh_fastd_{{ domain.id }} state=restarted
+  ansible.builtin.systemd_service: name=fastd@mesh_fastd_{{ domain.id }} state=restarted daemon_reload=true
   with_items: "{{ domains }}"
   loop_control:
     loop_var: domain

@@ -15,6 +15,7 @@ After=sys-subsystem-net-devices-mesh_fastd_{{ domain.id }}.device
 Type=notify
 ExecStart=/usr/bin/fastd --syslog-level info --syslog-ident fastd@%I -c /etc/fastd/%I/fastd.conf
 ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
 
 [Install]
 WantedBy=multi-user.target
