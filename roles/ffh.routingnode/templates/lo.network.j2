@@ -26,4 +26,17 @@ Type=unreachable
 Metric=8096
 Table={{ rt_preferred.name }}
 Destination=::/0
+
+{% else %}
+
+{% for ip_range in exitnodes[servername].exit_ip_ranges %}
+{% if ":" in ip_range %}
+[Route]
+Type=unreachable
+Metric=8096
+Table={{ rt_preferred.name }}
+Destination={{ ip_range }}
+
+{% endif %}
+{% endfor %}
 {% endif %}
