@@ -30,5 +30,6 @@ certificatesResolvers:
       #caServer: "https://acme-staging-v02.api.letsencrypt.org/directory"
       storage: "/etc/traefik/acme.json"
       email: "{{ traefik_acme_email }}"
+      keytype: "EC384"
       httpChallenge:
         entryPoint: "web"
