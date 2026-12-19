@@ -59,6 +59,14 @@
     owner: "root"
     group: "root"
 
+- name: Deploy TLS configuration for Traefik
+  ansible.builtin.template:
+    src: "tls.yml.j2"
+    dest: "/etc/traefik/conf/tls.yml"
+    mode: "0644"
+    owner: "root"
+    group: "root"
+
 - name: Deploy additional dynamic configuration for Traefik
   ansible.builtin.template:
     src: "other.yml.j2"
