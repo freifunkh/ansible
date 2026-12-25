@@ -30,6 +30,7 @@ steckdosen_prefix: "192.168.185"
 
 vaultwarden_path: "/opt/vaultwarden"
 vaultwarden_fqdn: "vault.ffh.zone"
+vaultwarden_version: "1.38.0"
 
 zabbix_agent_server: "zbx-fra.ffh.zone"
 zabbix_agent_server_active: "zbx-fra.ffh.zone"
