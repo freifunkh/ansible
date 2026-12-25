@@ -1,13 +1,13 @@
 services:
   vaultwarden:
     container_name: vaultwarden
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:{{ vaultwarden_version | default('latest') }}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
     environment:
       SIGNUPS_ALLOWED: "true"
-      DOMAIN: "https://vault.ffh.zone"
+      DOMAIN: "https://{{ vaultwarden_fqdn | default('localhost') }}"
     volumes:
       - "{{ vaultwarden_path }}/data:/data"
     labels:
