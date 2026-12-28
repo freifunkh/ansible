@@ -38,7 +38,7 @@
 - name: Fetch wireguard-vxlan-glue
   notify: Restart wg_netlink
   git:
-    repo: 'https://github.com/freifunkh/wireguard-vxlan-glue.git'
+    repo: 'https://github.com/freifunk-gluon/wireguard-vxlan-glue.git'
     dest: /srv/wireguard/vxlan-glue
     version: deploy
   register: repo
